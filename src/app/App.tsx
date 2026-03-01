@@ -1,5 +1,5 @@
-import './App.css';
+import { TaskPage } from 'pages/tasks';
 
 export const App = () => {
-  return <></>;
+  return <TaskPage />;
 };
