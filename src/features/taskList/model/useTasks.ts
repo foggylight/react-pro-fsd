@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import type { Task } from 'entities/task';
 
@@ -21,11 +21,15 @@ export const useTasks = () => {
   const [tasks, setTasks] = useState<Task[]>(tasksMock);
   const [filter, setFilter] = useState<Filter>('all');
 
-  const removeTask = (deletedId: string) => {
-    setTasks(tasks.filter(({ id }) => id !== deletedId));
-  };
+  const removeTask = useCallback((deletedId: string) => {
+    setTasks((prev) => prev.filter(({ id }) => id !== deletedId));
+  }, []);
 
-  const filteredTask = () => {
+  const filteredTask = useMemo(() => {
+    if (tasks.length === 0) {
+      return tasks;
+    }
+
     switch (filter) {
       case 'completed':
         return tasks.filter(({ completed }) => completed);
@@ -36,7 +40,7 @@ export const useTasks = () => {
       default:
         return tasks;
     }
-  };
+  }, [tasks, filter]);
 
-  return { tasks: filteredTask(), filter, setFilter, removeTask };
+  return { tasks: filteredTask, filter, setFilter, removeTask };
 };

@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import { TaskCard, type Task } from 'entities/task';
 
 import styles from './TaskList.module.css';
@@ -7,7 +9,12 @@ interface ITaskListProps {
   action: (id: string) => void;
 }
 
-export const TaskList = ({ tasks, action }: ITaskListProps) => {
+/**
+ * Мемоизация здесь добавлена для случая, когда список задач пустой
+ * или результат фильтрации совпадает с полным списком,
+ * подробнее об этом кейсе написала в README.
+ */
+export const TaskList = memo(({ tasks, action }: ITaskListProps) => {
   return (
     <div className={styles.tasksContainer}>
       {tasks.map((task) => (
@@ -15,4 +22,4 @@ export const TaskList = ({ tasks, action }: ITaskListProps) => {
       ))}
     </div>
   );
-};
+});

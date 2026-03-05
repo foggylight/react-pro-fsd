@@ -1,5 +1,6 @@
-import type { Task } from '../model/types';
+import { memo } from 'react';
 
+import type { Task } from '../model/types';
 import styles from './TaskCard.module.css';
 
 interface ITaskCardProps {
@@ -7,7 +8,7 @@ interface ITaskCardProps {
   onDelete: (id: string) => void;
 }
 
-export const TaskCard = ({ task, onDelete }: ITaskCardProps) => {
+export const TaskCard = memo(({ task, onDelete }: ITaskCardProps) => {
   const { id, title, completed } = task;
 
   return (
@@ -21,4 +22,4 @@ export const TaskCard = ({ task, onDelete }: ITaskCardProps) => {
       </button>
     </div>
   );
-};
+});
