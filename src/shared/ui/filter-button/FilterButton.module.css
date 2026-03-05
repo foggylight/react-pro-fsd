@@ -1,0 +1,11 @@
+.button {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 8px 12px;
+  background-color: lightblue;
+  cursor: pointer;
+}
+
+.active {
+  border: 1px solid black;
+}
